@@ -3,14 +3,16 @@
 Homebrew casks for [Lun](https://lunbrowser.com), a small, fast, quiet browser for the Mac.
 
 ```sh
-brew install --cask petterblaasmo/tap/lun
+brew install petterblaasmo/tap/lun
 ```
+
+After that, the short name works too: `brew upgrade lun`, `brew uninstall lun`.
 
 Lun keeps itself up to date once installed. To remove it, and with `--zap` everything it keeps on your Mac (passwords stay in the keychain):
 
 ```sh
-brew uninstall --cask lun
-brew uninstall --zap --cask lun
+brew uninstall lun
+brew uninstall --zap lun
 ```
 
 ## Keeping the cask current
