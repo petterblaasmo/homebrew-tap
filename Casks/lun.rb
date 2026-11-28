@@ -1,6 +1,6 @@
 cask "lun" do
-  version "0.1.2"
-  sha256 "cc1e9acc9078145628977459a42cff991bf782cd0cc8d5dff915a343d6523e63"
+  version "0.1.3"
+  sha256 "627e5b5d734f76252a35cdc77b9488ddab3ecf117108f288037edbd56547774d"
 
   url "https://github.com/petterblaasmo/lun/releases/download/v#{version}/Lun.dmg"
   name "Lun"
