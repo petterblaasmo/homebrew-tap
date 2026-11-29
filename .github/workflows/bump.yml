@@ -1,4 +1,5 @@
-# Keeps Casks/lun.rb on Lun's newest release: its version, and the sha256 of its Lun.dmg
+# Keeps Casks/lun.rb on Lun's newest release: its version, and the sha256 of its
+# Lun.dmg and, from 0.1.4, of its Lun-Intel.dmg (scripts/cask.py writes the cask)
 name: Bump Lun
 
 on:
@@ -35,13 +36,15 @@ jobs:
       - name: Update the cask
         if: steps.release.outputs.version != steps.release.outputs.current
         run: |
-          url="https://github.com/petterblaasmo/lun/releases/download/${{ steps.release.outputs.tag }}/Lun.dmg"
-          curl -fsSL -o Lun.dmg "$url"
-          sha=$(sha256sum Lun.dmg | cut -d' ' -f1)
-          sed -i "s/^  version \".*\"$/  version \"${{ steps.release.outputs.version }}\"/" Casks/lun.rb
-          sed -i "s/^  sha256 \".*\"$/  sha256 \"$sha\"/" Casks/lun.rb
-          rm Lun.dmg
-          git diff --stat
+          base="https://github.com/petterblaasmo/lun/releases/download/${{ steps.release.outputs.tag }}"
+          curl -fsSL -o Lun.dmg "$base/Lun.dmg"
+          arm=$(sha256sum Lun.dmg | cut -d' ' -f1)
+          # From 0.1.4 a release also carries the Intel build
+          intel=""
+          if curl -fsSL -o Lun-Intel.dmg "$base/Lun-Intel.dmg"; then intel=$(sha256sum Lun-Intel.dmg | cut -d' ' -f1); fi
+          python3 scripts/cask.py "${{ steps.release.outputs.version }}" "$arm" $intel
+          rm -f Lun.dmg Lun-Intel.dmg
+          git diff
 
       - name: Commit
         if: steps.release.outputs.version != steps.release.outputs.current
