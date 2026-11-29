@@ -1,8 +1,11 @@
 cask "lun" do
-  version "0.1.3"
-  sha256 "627e5b5d734f76252a35cdc77b9488ddab3ecf117108f288037edbd56547774d"
+  arch intel: "-Intel"
 
-  url "https://github.com/petterblaasmo/lun/releases/download/v#{version}/Lun.dmg"
+  version "0.1.4"
+  sha256 arm:   "a7438d7f9d9a40135ef357162faf39068b0408610c81ed7cb5452ae4ecee6b7d",
+         intel: "d3bb6fe0687886901257dabafa0050767ac2571d4dcfbe3423dbf513518e09c9"
+
+  url "https://github.com/petterblaasmo/lun/releases/download/v#{version}/Lun#{arch}.dmg"
   name "Lun"
   desc "Small, fast, quiet web browser built on WebKit"
   homepage "https://lunbrowser.com/"
@@ -13,7 +16,6 @@ cask "lun" do
   end
 
   auto_updates true
-  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "Lun.app"
