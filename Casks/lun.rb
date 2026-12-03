@@ -1,9 +1,9 @@
 cask "lun" do
   arch intel: "-Intel"
 
-  version "0.1.10"
-  sha256 arm:   "6857013a4505476b809baa0c91f082c26c474c5c2e917cce244e5d05640bb70a",
-         intel: "cb2ee8bdd3bb6b5aa5268ccd81338124d090181ee1c524dba3d7ceacb46a3fa4"
+  version "0.1.11"
+  sha256 arm:   "7d1b42edd415fa242e506104b8d364fb571ab6ae54855140f741fb6aa1055760",
+         intel: "8a899127e10d2fff7b380ded4ea04d2c64991d3fd035a5e3bd7638a1fd623765"
 
   url "https://github.com/petterblaasmo/lun/releases/download/v#{version}/Lun#{arch}.dmg"
   name "Lun"
